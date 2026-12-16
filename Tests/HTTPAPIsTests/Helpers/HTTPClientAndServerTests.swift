@@ -17,7 +17,6 @@ import ContainersPreview
 import DequeModule
 import HTTPAPIs
 import HTTPTypes
-import NetworkTypes
 import Synchronization
 import Testing
 

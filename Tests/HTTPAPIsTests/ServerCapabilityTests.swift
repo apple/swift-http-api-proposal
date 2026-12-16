@@ -14,7 +14,7 @@
 import BasicContainers
 import Foundation
 import HTTPAPIs
-import NetworkTypes
+import HTTPTypes
 import Testing
 
 @available(anyAppleOS 27.0, *)

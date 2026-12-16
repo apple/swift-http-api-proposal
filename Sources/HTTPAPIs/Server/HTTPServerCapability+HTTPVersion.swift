@@ -11,7 +11,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-public import NetworkTypes
+public import HTTPTypes
 
 @available(anyAppleOS 27.0, *)
 extension HTTPServerCapability {
@@ -19,6 +19,6 @@ extension HTTPServerCapability {
     /// connection a request arrived on.
     public protocol HTTPVersion: RequestContext, ~Copyable, ~Escapable {
         /// The HTTP version used for this request
-        var httpVersion: NetworkTypes.HTTPVersion { get }
+        var httpVersion: HTTPTypes.HTTPVersion { get }
     }
 }
