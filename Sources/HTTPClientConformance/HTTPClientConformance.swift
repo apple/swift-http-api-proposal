@@ -763,7 +763,7 @@ struct ConformanceTestSuite<Client: HTTPClient & ~Copyable> {
                 let request = HTTPRequest(
                     method: .get,
                     scheme: "http",
-                    authority: "127.0.0.1:\(port) ",
+                    authority: "127.0.0.1:\(port)",
                     path: "/stall",
                 )
 
@@ -801,7 +801,7 @@ struct ConformanceTestSuite<Client: HTTPClient & ~Copyable> {
                 let request = HTTPRequest(
                     method: .get,
                     scheme: "http",
-                    authority: "127.0.0.1:\(port) ",
+                    authority: "127.0.0.1:\(port)",
                     path: "/stall_body",
                 )
 
