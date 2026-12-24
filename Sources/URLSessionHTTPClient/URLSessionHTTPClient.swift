@@ -210,7 +210,7 @@ public final class URLSessionHTTPClient: HTTPClient, IdleTimerEntryProvider {
         fileprivate let configuration: SessionConfiguration
         private struct State {
             var session: URLSession! = nil
-            var tasks: UInt8 = 0
+            var tasks: Int = 0
             var idleTime: ContinuousClock.Instant? = nil
         }
 
