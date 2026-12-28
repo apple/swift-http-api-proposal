@@ -151,6 +151,8 @@ let package = Package(
             name: "HTTPAPIsTests",
             dependencies: [
                 "HTTPAPIs",
+                "MiddlewareServer",
+                .product(name: "Logging", package: "swift-log"),
                 .product(name: "AsyncStreaming", package: "swift-async-algorithms"),
                 "NetworkTypes",
                 .product(name: "AsyncAlgorithms", package: "swift-async-algorithms"),
