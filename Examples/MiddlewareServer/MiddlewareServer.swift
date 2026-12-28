@@ -23,7 +23,10 @@ struct MiddlewareServer {
     static func main() async throws {
     }
 
-    static func serve<Server: HTTPServer>(server: Server) async throws
+    static func serve<Server: HTTPServer>(
+        server: Server,
+        logger: Logger = Logger(label: "Logger")
+    ) async throws
     where
         Server.Reader: ~Copyable,
         Server.ResponseSender: ~Copyable,
@@ -32,9 +35,12 @@ struct MiddlewareServer {
         try await ExampleMiddlewareServer(
             server: server
         ) { server in
-            server
-                .logging(logger: Logger(label: "Logger"))
-                .requestHandler()
+            server.logging(logger: logger)
+            HTTPServerRequestHandlerMiddleware<
+                Server.RequestContext,
+                LoggingReader<Server.Reader>,
+                HTTPResponseLoggingSender<Server.ResponseSender>
+            >()
         }.serve()
     }
 }
